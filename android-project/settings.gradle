@@ -1,0 +1,2 @@
+rootProject.name = "SRA_Service_APK"
+include ':app'

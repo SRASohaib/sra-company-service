@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SRA COMPANY — Enterprise Service & CRM Portal | Godda</title>
+<meta name="theme-color" content="#0f294a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="SRA Service" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230f294a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='190' fill='%23f59e0b'%3ESRA%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --primary: #0f294a;
+    --primary-light: #1a3f6e;
+    --accent: #e11d48;
+    --accent-hover: #be123c;
+    --teal: #0d9488;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --info: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* Top Enterprise Header */
+  .topbar {
+    background: linear-gradient(135deg, #091c34 0%, #163b69 100%);
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand-box { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+  }
+  .brand-title h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.4px; }
+  .brand-title p { font-size: 11.5px; color: #cbd5e1; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nav-pill {
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+  }
+  .nav-pill:hover, .nav-pill.active { background: #f59e0b; color: #091c34; border-color: #f59e0b; }
+
+  /* Layout & Cards */
+  .container { max-width: 1320px; margin: 20px auto; padding: 0 16px 40px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+    margin-bottom: 18px;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .card-header h2, .card-header h3 { font-size: 17px; color: var(--primary); font-weight: 700; }
+
+  /* Hero Banner for Customer Portal */
+  .hero {
+    background: linear-gradient(125deg, #0b2240 0%, #184276 60%, #0f766e 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  @media(max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid #f59e0b;
+    color: #fde68a;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .hero h2 { font-size: 28px; margin-bottom: 8px; }
+  .hero p { font-size: 14px; color: #e2e8f0; line-height: 1.5; margin-bottom: 16px; }
+  .hero-info-box {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 13px;
+  }
+  .hero-info-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.2); }
+  .hero-info-row:last-child { border-bottom: none; }
+
+  /* Forms & Buttons */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media(max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width: 600px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  label { font-size: 12.5px; font-weight: 600; color: #334155; }
+  input, select, textarea {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 13.5px;
+    background: #fff;
+    color: var(--text);
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--info); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+  .btn {
+    padding: 9px 16px;
+    border-radius: 7px;
+    border: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: 0.18s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-light); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: var(--accent-hover); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover { background: #15803d; }
+  .btn-warning { background: #f59e0b; color: #0f172a; }
+  .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: #1e293b; }
+  .btn-outline:hover { background: #f8fafc; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+  /* KPI Stats */
+  .kpi-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    border-left: 4px solid var(--primary);
+  }
+  .kpi-card.green { border-left-color: var(--success); }
+  .kpi-card.amber { border-left-color: var(--warning); }
+  .kpi-card.red { border-left-color: var(--danger); }
+  .kpi-card.blue { border-left-color: var(--info); }
+  .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 800; color: var(--text); margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #e2e8f0;
+    padding: 6px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    padding: 8px 14px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f8fafc; color: #334155; font-weight: 700; text-align: left; padding: 10px; border-bottom: 2px solid var(--border); white-space: nowrap; }
+  td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: #f8fafc; }
+
+  /* Badges */
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+  .b-unassigned { background: #fee2e2; color: #991b1b; }
+  .b-assigned { background: #dbeafe; color: #1e40af; }
+  .b-pending { background: #fef3c7; color: #92400e; }
+  .b-techdone { background: #e0e7ff; color: #3730a3; }
+  .b-closed { background: #dcfce7; color: #166534; }
+  .b-cancelled { background: #f1f5f9; color: #475569; }
+  .b-brand { background: #0f294a; color: #fff; }
+  .b-local { background: #64748b; color: #fff; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+    display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 12px; max-width: 680px; width: 100%;
+    max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+
+  /* Login Box */
+  .login-box { max-width: 460px; margin: 30px auto; }
+  .role-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .role-opt {
+    border: 2px solid var(--border); border-radius: 8px; padding: 10px 6px;
+    text-align: center; cursor: pointer; font-weight: 700; font-size: 12.5px;
+  }
+  .role-opt.selected { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+
+  .hidden { display: none !important; }
+  .alert { padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; font-weight: 600; }
+  .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+  .alert-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+  .alert-success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+  /* Print Invoice */
+  @media print {
+    .topbar, .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<header class="topbar">
+  <div class="brand-box">
+    <div class="brand-logo">SRA</div>
+    <div class="brand-title">
+      <h1>SRA COMPANY <span style="font-size:11px;background:#f59e0b;color:#091c34;padding:2px 7px;border-radius:4px;vertical-align:middle;">GODDA</span></h1>
+      <p>Deals in Electronics All Brand After Sales Service &bull; Prop: Sohaib Iqbal &bull; Helpline: 8709078027</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="nav-pill" id="navCustomerBtn" onclick="switchMainPortal('customer')">Customer Portal</button>
+    <button type="button" class="nav-pill" id="navStaffBtn" onclick="switchMainPortal('staff')">Staff / Backend / Admin Login</button>
+    <button type="button" class="nav-pill" id="installAppBtn" style="background:#16a34a;border-color:#16a34a;color:#fff;" onclick="triggerPwaInstall()">Install App</button>
+    <button type="button" class="nav-pill hidden" id="navLogoutBtn" style="background:#dc2626;border-color:#dc2626;color:#fff;" onclick="logoutUser()">Logout</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ========================================================= -->
+  <!-- 1. CUSTOMER PORTAL                                        -->
+  <!-- ========================================================= -->
+  <section id="customerPortalSection">
+    <div class="hero">
+      <div>
+        <span class="hero-badge">AUTHORIZED MULTI-BRAND SERVICE CENTRE &bull; GODDA</span>
+        <h2>SRA COMPANY</h2>
+        <p>Deals in Electronics All Brand After Sales Service — Fast doorstep repair, installation &amp; genuine spare parts support for <strong>LG, Godrej, Lloyd</strong> and all leading home appliance brands across Godda.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="#custRegFormCard" class="btn btn-warning">Register New Complaint</a>
+          <a href="#custTrackCard" class="btn btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);">Track Complaint Status</a>
+        </div>
+      </div>
+      <div class="hero-info-box">
+        <div class="hero-info-row"><span>Service Centre</span><strong>SRA COMPANY</strong></div>
+        <div class="hero-info-row"><span>Proprietor</span><strong>SOHAIB IQBAL</strong></div>
+        <div class="hero-info-row"><span>Office Address</span><strong>GODDA, JHARKHAND</strong></div>
+        <div class="hero-info-row"><span>Customer Helpline</span><strong>8709078027</strong></div>
+        <div class="hero-info-row"><span>Technician Caller ID</span><strong>8539013399</strong></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Register Complaint -->
+      <div class="card" id="custRegFormCard">
+        <div class="card-header">
+          <h3>Register Service / Repair Call</h3>
+          <span class="badge b-assigned">Direct Sync to SRA Backend</span>
+        </div>
+        <div id="custRegAlert"></div>
+        <form id="customerCallForm" onsubmit="submitCustomerCall(event)">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Customer Full Name *</label>
+              <input type="text" id="cName" required placeholder="Enter your full name" />
+            </div>
+            <div class="form-group">
+              <label>Mobile Number *</label>
+              <input type="tel" id="cMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label>Full Address &amp; Landmark (Godda / Nearby) *</label>
+            <input type="text" id="cAddress" required placeholder="House/Mohalla, Post, Landmark, Pin" />
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="form-group">
+              <label>Brand / Company *</label>
+              <select id="cBrand" required>
+                <option value="LG">LG</option>
+                <option value="Godrej">Godrej</option>
+                <option value="Lloyd">Lloyd</option>
+                <option value="Samsung">Samsung (Local / Multi-brand)</option>
+                <option value="Whirlpool">Whirlpool (Local / Multi-brand)</option>
+                <option value="Voltas">Voltas (Local / Multi-brand)</option>
+                <option value="Other Local Brand">Other Brand</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Appliance / Product Name *</label>
+              <select id="cProduct" required>
+                <option value="Air Conditioner (AC)">Air Conditioner (Split / Window)</option>
+                <option value="Refrigerator (Fridge)">Refrigerator (Single / Double Door)</option>
+                <option value="Washing Machine">Washing Machine (Semi / Front / Top)</option>
+                <option value="LED / Smart TV">LED / Smart TV</option>
+                <option value="Microwave Oven">Microwave Oven</option>
+                <option value="Deep Freezer / Cooler">Deep Freezer / Cooler</option>
+                <option value="RO Water Purifier / Geyser">RO Water Purifier / Geyser</option>
+                <option value="Other Electronics">Other Electronics Appliance</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="form-group">
+              <label>Call Type *</label>
+              <select id="cCallType">
+                <option value="Repair / Breakdown">Repair / Breakdown</option>
+                <option value="New Installation">New Installation</option>
+                <option value="Demo / Service">Demo / Regular Service</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Warranty Status (As per Customer)</label>
+              <select id="cWarranty">
+                <option value="Warranty">Under Warranty (IW)</option>
+                <option value="OW">Out of Warranty (OW)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label>Problem Description *</label>
+            <textarea id="cIssue" rows="2" required placeholder="Describe issue (e.g., Not cooling, No power, Water leakage)"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:14px;">Submit Service Request</button>
+        </form>
+      </div>
+
+      <!-- Track Complaint -->
+      <div class="card" id="custTrackCard">
+        <div class="card-header">
+          <h3>Track Existing Complaint</h3>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Enter your registered 10-digit Mobile Number or Call ID (e.g., SRA-1001) to view live technician assignment &amp; status.</p>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <input type="text" id="trackQuery" placeholder="Enter Mobile No. or Call ID..." />
+          <button type="button" class="btn btn-accent" onclick="trackCustomerCall()">Track</button>
+        </div>
+        <div id="trackResultBox"></div>
+
+        <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border);">
+          <h4 style="font-size:13.5px;color:var(--primary);margin-bottom:8px;">Important Customer Notice</h4>
+          <ul style="font-size:12.5px;color:#475569;padding-left:18px;line-height:1.6;">
+            <li>Our authorized field technician will call you from official helpline <strong>8539013399</strong> before visiting.</li>
+            <li>Keep purchase invoice/warranty card ready for Under Warranty (IW) service calls.</li>
+            <li>For urgent assistance at Godda Office, call <strong>8709078027</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. STAFF / BACKEND / ADMIN LOGIN & PASSWORD RESET         -->
+  <!-- ========================================================= -->
+  <section id="loginSection" class="hidden">
+    <div class="card login-box">
+      <div class="card-header">
+        <h3>SRA COMPANY — Staff &amp; Admin Login</h3>
+      </div>
+
+      <!-- Normal Login Form -->
+      <div id="normalLoginView">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Select your portal phase &amp; enter your Employee / Admin credentials:</p>
+        <div class="role-selector">
+          <div class="role-opt selected" id="roleOptAdmin" onclick="selectLoginRole('Admin')">3. Admin (Owner)</div>
+          <div class="role-opt" id="roleOptBackend" onclick="selectLoginRole('Backend')">2. Backend Team</div>
+          <div class="role-opt" id="roleOptTech" onclick="selectLoginRole('Technician')">1. Field Technician</div>
+        </div>
+        <div id="loginAlert"></div>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label>User ID *</label>
+            <input type="text" id="loginUserId" required placeholder="e.g., SOHAIBSRA" autocomplete="username" />
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label>Password *</label>
+            <input type="password" id="loginPassword" required placeholder="Enter password" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login to Portal</button>
+        </form>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+          <strong>Default Admin ID:</strong> <code>SOHAIBSRA</code> | <strong>Initial Password:</strong> <code>admin123</code><br/>
+          <em>(First login par Admin ko naya password set karna mandatory hai. Backend &amp; Technician IDs Admin dwara create ki jayengi.)</em>
+        </div>
+      </div>
+
+      <!-- Mandatory First-Login Password Reset View -->
+      <div id="forceResetView" class="hidden">
+        <div class="alert alert-warn">
+          <strong>Security Notice (First Login):</strong> Admin ID <code>SOHAIBSRA</code> se pehli baar login karne par naya password set karna mandatory hai.
+        </div>
+        <div id="resetAlert"></div>
+        <form onsubmit="handleMandatoryPasswordReset(event)">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label>New Admin Password (Min 6 characters) *</label>
+            <input type="password" id="newAdminPass1" required minlength="6" placeholder="Enter new strong password" />
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label>Confirm New Password *</label>
+            <input type="password" id="newAdminPass2" required minlength="6" placeholder="Re-enter new password" />
+          </div>
+          <button type="submit" class="btn btn-success" style="width:100%;">Save Password &amp; Open Admin Dashboard</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. PHASE 1: FIELD TECHNICIAN PORTAL                       -->
+  <!-- ========================================================= -->
+  <section id="techPortalSection" class="hidden">
+    <div class="card" style="background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#fff;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span class="badge" style="background:#f59e0b;color:#0f172a;">PHASE 1 &bull; FIELD TECHNICIAN PORTAL</span>
+          <h2 id="techWelcomeTitle" style="margin-top:6px;">Welcome, Technician</h2>
+          <p style="font-size:12.5px;color:#cbd5e1;">Official Customer Caller ID Masking Active: Customer ke phone par sirf <strong>8539013399</strong> display hoga.</p>
+        </div>
+        <div style="text-align:right;font-size:12.5px;">
+          <div>Month: <strong id="techCurrentMonthLabel"></strong></div>
+          <div>SRA COMPANY &bull; GODDA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technician Monthly Performance KPIs -->
+    <div class="grid-4" style="margin-bottom:16px;" id="techKpiGrid"></div>
+
+    <!-- Technician Assigned Calls List -->
+    <div class="card">
+      <div class="card-header">
+        <h3>My Assigned Service Calls</h3>
+        <div style="display:flex;gap:8px;">
+          <select id="techStatusFilter" onchange="renderTechDashboard()" style="width:auto;">
+            <option value="ALL">All Assigned Calls</option>
+            <option value="Assigned">Open / Assigned</option>
+            <option value="Pending">Pending</option>
+            <option value="Tech Completed">Submitted to Backend</option>
+            <option value="Closed">Final Closed</option>
+          </select>
+        </div>
+      </div>
+      <div id="techCallsContainer"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. PHASE 2 & 3: BACKEND TEAM & ADMIN (OWNER) PORTAL       -->
+  <!-- ========================================================= -->
+  <section id="officePortalSection" class="hidden">
+    <!-- Logged-in Banner -->
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-left:5px solid #f59e0b;">
+      <div>
+        <span class="badge b-brand" id="officeRoleBadge">ADMIN (OWNER)</span>
+        <h2 id="officeUserTitle" style="font-size:19px;color:var(--primary);margin-top:4px;">Sohaib Iqbal (SOHAIBSRA)</h2>
+        <p style="font-size:12.5px;color:var(--muted);">SRA COMPANY &bull; Deals in Electronics All Brand After Sales Service &bull; Office: Godda &bull; Helpline: 8709078027</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-success btn-sm" onclick="exportAllCallsToExcel()">Download Excel Report (.CSV)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="refreshAllViews()">Refresh Sync</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs" id="officeTabsBar">
+      <button type="button" class="tab-btn active" data-tab="tabCallsHub" onclick="switchOfficeTab('tabCallsHub', this)">Service Calls &amp; Lead Desk</button>
+      <button type="button" class="tab-btn" data-tab="tabTechReview" onclick="switchOfficeTab('tabTechReview', this)">Tech Work Done &amp; Feedback</button>
+      <button type="button" class="tab-btn" data-tab="tabInventory" onclick="switchOfficeTab('tabInventory', this)">Inventory &amp; Rental Parts</button>
+      <button type="button" class="tab-btn" data-tab="tabBilling" onclick="switchOfficeTab('tabBilling', this)">GST Bill &amp; Quotation</button>
+      <button type="button" class="tab-btn hidden" id="adminAnalyticsTabBtn" data-tab="tabAnalytics" onclick="switchOfficeTab('tabAnalytics', this)">Owner P&amp;L &amp; Analytics</button>
+      <button type="button" class="tab-btn hidden" id="adminEmpTabBtn" data-tab="tabEmployees" onclick="switchOfficeTab('tabEmployees', this)">Create &amp; Manage Employee IDs</button>
+    </div>
+
+    <!-- TAB 1: SERVICE CALLS & LEAD DESK -->
+    <div id="tabCallsHub" class="office-tab-pane">
+      <div class="grid-4" style="margin-bottom:16px;" id="officeCallKpis"></div>
+
+      <!-- Create New Lead / Manual Call -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Generate New Lead / Manual Customer Call</h3>
+          <span style="font-size:12px;color:var(--muted);">Phone par aayi call ya lead yahan se enter karke seedha Technician ko assign karein</span>
+        </div>
+        <div id="manualLeadAlert"></div>
+        <form onsubmit="createManualLead(event)">
+          <div class="grid-4">
+            <div class="form-group">
+              <label>Customer Name *</label>
+              <input type="text" id="mCustName" required placeholder="Customer Name" />
+            </div>
+            <div class="form-group">
+              <label>Mobile Number *</label>
+              <input type="tel" id="mCustMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Mobile" />
+            </div>
+            <div class="form-group">
+              <label>Brand / Company *</label>
+              <select id="mBrand" required onchange="toggleCompanyOdField('mBrand','mOdWrap')">
+                <option value="LG">LG</option>
+                <option value="Godrej">Godrej</option>
+                <option value="Lloyd">Lloyd</option>
+                <option value="Samsung">Samsung (Local Brand)</option>
+                <option value="Whirlpool">Whirlpool (Local Brand)</option>
+                <option value="Voltas">Voltas (Local Brand)</option>
+                <option value="Other Local Brand">Other Local Brand</option>
+              </select>
+            </div>
+            <div class="form-group" id="mOdWrap">
+              <label>Company OD / Complaint No. (LG/Godrej/Lloyd)</label>
+              <input type="text" id="mCompanyOd" placeholder="e.g., OD-984512" />
+            </div>
+          </div>
+          <div class="grid-4" style="margin-top:10px;">
+            <div class="form-group">
+              <label>Product Name *</label>
+              <input type="text" id="mProduct" required placeholder="e.g., Split AC 1.5T / Fridge" />
+            </div>
+            <div class="form-group">
+              <label>Model No.</label>
+              <input type="text" id="mModel" placeholder="Model Number" />
+            </div>
+            <div class="form-group">
+              <label>Warranty / OW *</label>
+              <select id="mWarranty">
+                <option value="Warranty">Warranty (IW)</option>
+                <option value="OW">Out of Warranty (OW)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Assign To Technician (Optional)</label>
+              <select id="mAssignTech"></select>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="form-group">
+              <label>Customer Address *</label>
+              <input type="text" id="mAddress" required placeholder="Full Address, Godda" />
+            </div>
+            <div class="form-group">
+              <label>Problem / Fault Details *</label>
+              <input type="text" id="mIssue" required placeholder="Fault description" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label>Upload Lead / Product Photos (Optional)</label>
+            <input type="file" id="mPhotos" accept="image/*" multiple onchange="previewSelectedFiles('mPhotos', 'mPhotoPreview')" />
+            <div id="mPhotoPreview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top:12px;">Create Call &amp; Save</button>
+        </form>
+      </div>
+
+      <!-- Call Filter & Master Table -->
+      <div class="card">
+        <div class="card-header">
+          <h3>All Service Calls (Unassigned &rarr; Assigned &rarr; Pending &rarr; Closed)</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="filterCallsTable('ALL')">All</button>
+            <button type="button" class="btn btn-outline btn-sm" style="border-color:#dc2626;color:#dc2626;" onclick="filterCallsTable('Unassigned')">Unassigned Portal</button>
+            <button type="button" class="btn btn-outline btn-sm" style="border-color:#2563eb;color:#2563eb;" onclick="filterCallsTable('Assigned')">Assigned</button>
+            <button type="button" class="btn btn-outline btn-sm" style="border-color:#d97706;color:#d97706;" onclick="filterCallsTable('Pending')">Pending</button>
+            <button type="button" class="btn btn-outline btn-sm" style="border-color:#4f46e5;color:#4f46e5;" onclick="filterCallsTable('Tech Completed')">Tech Done</button>
+            <button type="button" class="btn btn-outline btn-sm" style="border-color:#16a34a;color:#16a34a;" onclick="filterCallsTable('Closed')">Closed</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Call ID &amp; Date</th>
+                <th>Customer &amp; Address</th>
+                <th>Brand / Category</th>
+                <th>Product / Model / Serial</th>
+                <th>Warranty &amp; OW Fee</th>
+                <th>Assigned Tech</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="officeCallsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: WORK DONE BY FIELD TECHNICIAN & CUSTOMER FEEDBACK -->
+    <div id="tabTechReview" class="office-tab-pane hidden">
+      <div class="card">
+        <div class="card-header">
+          <h3>Work Done by Field Technician &mdash; Customer Feedback &amp; Final Closure</h3>
+          <span class="badge b-techdone">Verification Desk</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Technician kaam complete karke jab submit karta hai to call yahan dikhti hai. Customer se phone par feedback lekar remarks likhein aur <strong>Final Call Close</strong> karein.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Call ID</th>
+                <th>Customer &amp; Mobile</th>
+                <th>Technician</th>
+                <th>Product / Serial / Company OD</th>
+                <th>Parts Consumed</th>
+                <th>Tech Remarks &amp; OW Collection</th>
+                <th>Customer Feedback &amp; Final Close</th>
+              </tr>
+            </thead>
+            <tbody id="techReviewTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Parts Consumed Log -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Parts Consumed History (Customer-wise Spare Parts Log)</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Call ID</th>
+                <th>Customer</th>
+                <th>Brand</th>
+                <th>Part Used</th>
+                <th>Qty</th>
+                <th>Warranty / OW</th>
+                <th>Technician</th>
+              </tr>
+            </thead>
+            <tbody id="partsUsedLogTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: INVENTORY & RENTAL PARTS MANAGEMENT -->
+    <div id="tabInventory" class="office-tab-pane hidden">
+      <div class="grid-4" style="margin-bottom:16px;" id="inventoryKpis"></div>
+
+      <div class="grid-2">
+        <!-- Add / Update Spare Part -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Add New Spare Part / Stock Entry</h3>
+          </div>
+          <form onsubmit="addInventoryPart(event)">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Part Name *</label>
+                <input type="text" id="invPartName" required placeholder="e.g., Inverter PCB / Compressor / Gas R32" />
+              </div>
+              <div class="form-group">
+                <label>Part Code / SKU</label>
+                <input type="text" id="invPartCode" placeholder="e.g., LG-PCB-01" />
+              </div>
+            </div>
+            <div class="grid-3" style="margin-top:10px;">
+              <div class="form-group">
+                <label>Source (Company / Local) *</label>
+                <select id="invSource">
+                  <option value="Company Supply (LG/Godrej/Lloyd)">Company Supply</option>
+                  <option value="Local Market Purchase">Local Purchase</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Purchase Cost / Unit (&#8377;) *</label>
+                <input type="number" id="invCost" required min="0" value="0" />
+              </div>
+              <div class="form-group">
+                <label>Customer Selling Price (&#8377;) *</label>
+                <input type="number" id="invSell" required min="0" value="0" />
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="form-group">
+                <label>Opening Stock Qty *</label>
+                <input type="number" id="invQty" required min="1" value="5" />
+              </div>
+              <div class="form-group">
+                <label>Supplier Payment Status *</label>
+                <select id="invPayStatus">
+                  <option value="Paid">Payment Paid</option>
+                  <option value="Due">Payment Due</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:12px;width:100%;">Add Part to Inventory</button>
+          </form>
+        </div>
+
+        <!-- Issue Part on Rental to Technician -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Issue Part on Rental to Technician</h3>
+          </div>
+          <form onsubmit="issueRentalPart(event)">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Select Technician *</label>
+                <select id="rentTechSelect" required></select>
+              </div>
+              <div class="form-group">
+                <label>Select Spare Part *</label>
+                <select id="rentPartSelect" required></select>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="form-group">
+                <label>Quantity Issued *</label>
+                <input type="number" id="rentQty" required min="1" value="1" />
+              </div>
+              <div class="form-group">
+                <label>Purpose / Reference Note</label>
+                <input type="text" id="rentNote" placeholder="e.g., Field van stock / Call testing" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-warning" style="margin-top:12px;width:100%;">Issue Rental Part to Technician</button>
+          </form>
+
+          <div style="margin-top:16px;">
+            <h4 style="font-size:13.5px;color:var(--primary);margin-bottom:8px;">Active Technician Rental Parts</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Technician</th>
+                    <th>Part</th>
+                    <th>Qty</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="rentalPartsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete Inventory Stock Register -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Spare Parts Inventory Register (Company vs Local, Consumed IW/OW, Payment Status)</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Part &amp; Code</th>
+                <th>Source</th>
+                <th>Available Stock</th>
+                <th>On Tech Rental</th>
+                <th>Consumed (IW / OW)</th>
+                <th>Unit Cost / Sell</th>
+                <th>Payment Status</th>
+                <th>Quick Update</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: GST BILL & QUOTATION GENERATOR -->
+    <div id="tabBilling" class="office-tab-pane hidden">
+      <div class="grid-2">
+        <div class="card no-print">
+          <div class="card-header">
+            <h3>Create Automatic GST Bill / Service Quotation</h3>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Document Type *</label>
+              <select id="billDocType" onchange="renderInvoicePreview()">
+                <option value="TAX INVOICE (GST BILL)">TAX INVOICE (GST BILL)</option>
+                <option value="ESTIMATE / QUOTATION">ESTIMATE / QUOTATION</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Auto-Fill from Call ID (Optional)</label>
+              <select id="billCallSelect" onchange="autoFillBillFromCall()">
+                <option value="">-- Select Call ID --</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="form-group">
+              <label>Customer Name *</label>
+              <input type="text" id="billCustName" oninput="renderInvoicePreview()" placeholder="Customer Name" />
+            </div>
+            <div class="form-group">
+              <label>Customer Mobile *</label>
+              <input type="text" id="billCustMobile" oninput="renderInvoicePreview()" placeholder="Mobile Number" />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="form-group">
+              <label>Customer Address</label>
+              <input type="text" id="billCustAddr" oninput="renderInvoicePreview()" placeholder="Godda / Address" />
+            </div>
+            <div class="form-group">
+              <label>Customer GSTIN (Optional)</label>
+              <input type="text" id="billCustGst" oninput="renderInvoicePreview()" placeholder="e.g., 20XXXXX1234X1Z5" />
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:10px;">
+            <div class="form-group">
+              <label>Service / Visit Charge (&#8377;)</label>
+              <input type="number" id="billServiceCharge" value="350" min="0" oninput="renderInvoicePreview()" />
+            </div>
+            <div class="form-group">
+              <label>Spare Parts Charge (&#8377;)</label>
+              <input type="number" id="billPartsCharge" value="0" min="0" oninput="renderInvoicePreview()" />
+            </div>
+            <div class="form-group">
+              <label>GST Rate (%)</label>
+              <select id="billGstRate" onchange="renderInvoicePreview()">
+                <option value="18">18% GST (9% CGST + 9% SGST)</option>
+                <option value="12">12% GST (6% CGST + 6% SGST)</option>
+                <option value="28">28% GST (14% CGST + 14% SGST)</option>
+                <option value="0">0% (Exempt / Estimate)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label>Work &amp; Spare Parts Description</label>
+            <textarea id="billDesc" rows="2" oninput="renderInvoicePreview()" placeholder="e.g., Split AC Gas Charging + Capacitor Replacement"></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:14px;width:100%;" onclick="window.print()">Print / Save PDF Invoice</button>
+        </div>
+
+        <!-- Live Print Preview -->
+        <div class="card" id="invoicePreviewCard" style="border:2px solid #0f294a;">
+          <div id="invoicePreviewBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: ADMIN OWNER P&L & BRAND ANALYTICS -->
+    <div id="tabAnalytics" class="office-tab-pane hidden">
+      <div class="grid-4" style="margin-bottom:16px;" id="adminPnlKpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3>Brand Category Split (Authorized Brand OD vs Local Brand)</h3>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">LG, Godrej, aur Lloyd ke calls Company OD ke saath track hote hain; baaki sabhi brands Local Brand category mein count hote hain.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Brand / Category</th>
+                <th>Total Calls</th>
+                <th>Warranty (IW)</th>
+                <th>Out of Warranty (OW)</th>
+                <th>OW Revenue (&#8377;)</th>
+              </tr>
+            </thead>
+            <tbody id="brandAnalyticsTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Technician Performance Summary</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Technician Name &amp; ID</th>
+                <th>Assigned</th>
+                <th>Completed</th>
+                <th>Pending</th>
+                <th>OW Collected (&#8377;)</th>
+              </tr>
+            </thead>
+            <tbody id="techPerfAnalyticsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: ADMIN ONLY - CREATE & MANAGE EMPLOYEE IDS -->
+    <div id="tabEmployees" class="office-tab-pane hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3>Create New Employee ID (Backend Team / Field Technician)</h3>
+            <span class="badge b-unassigned">Admin Exclusive Control</span>
+          </div>
+          <div id="empCreateAlert"></div>
+          <form onsubmit="createEmployeeAccount(event)">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Employee Full Name *</label>
+                <input type="text" id="empName" required placeholder="e.g., Rahul Kumar" />
+              </div>
+              <div class="form-group">
+                <label>Role / Department *</label>
+                <select id="empRole" required>
+                  <option value="Technician">Field Technician Team</option>
+                  <option value="Backend">Back End Team</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="form-group">
+                <label>Mobile Number *</label>
+                <input type="tel" id="empMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit Mobile" />
+              </div>
+              <div class="form-group">
+                <label>Designation / Skill</label>
+                <input type="text" id="empSkill" placeholder="e.g., AC & Fridge Specialist / CRM Desk" />
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="form-group">
+                <label>Login User ID *</label>
+                <input type="text" id="empUserId" required placeholder="e.g., TECH01 or BACKEND01" />
+              </div>
+              <div class="form-group">
+                <label>Login Password *</label>
+                <input type="text" id="empPassword" required minlength="4" placeholder="Set password" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:14px;width:100%;">Create Employee Account</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Active Staff Directory &amp; Credentials</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name &amp; Skill</th>
+                  <th>Role</th>
+                  <th>User ID</th>
+                  <th>Password</th>
+                  <th>Mobile</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="employeesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL 1: BACKEND ASSIGN TECHNICIAN                        -->
+<!-- ========================================================= -->
+<div class="modal-backdrop" id="assignModal">
+  <div class="modal">
+    <div class="card-header">
+      <h3>Assign Call to Field Technician</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('assignModal')">X</button>
+    </div>
+    <input type="hidden" id="assignCallId" />
+    <div id="assignCallSummary" class="alert alert-info"></div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Select Field Technician *</label>
+        <select id="assignTechSelect"></select>
+      </div>
+      <div class="form-group" id="assignOdGroup">
+        <label>Company OD Number (LG / Godrej / Lloyd)</label>
+        <input type="text" id="assignCompanyOd" placeholder="Enter Company OD Number" />
+      </div>
+    </div>
+    <div class="form-group" style="margin-top:10px;">
+      <label>Backend Instruction for Technician</label>
+      <input type="text" id="assignBackendNote" placeholder="e.g., Visit before 4 PM, carry R32 gas" />
+    </div>
+    <div class="form-group" style="margin-top:10px;">
+      <label>Upload Job / Product / Part / Serial Photos (Optional)</label>
+      <input type="file" id="twPhotos" accept="image/*" multiple onchange="previewSelectedFiles('twPhotos', 'twPhotoPreview')" />
+      <div id="twPhotoPreview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
+    </div>
+
+    <div class="form-group" style="margin-top:10px;">
+      <label>Upload Call / Bill / Customer Document Photos (Backend)</label>
+      <input type="file" id="assignPhotos" accept="image/*" multiple onchange="previewSelectedFiles('assignPhotos', 'assignPhotoPreview')" />
+      <div id="assignPhotoPreview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button type="button" class="btn btn-outline" onclick="closeModal('assignModal')">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="confirmAssignTechnician()">Confirm Assignment</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL 2: FIELD TECHNICIAN CALL UPDATE & SUBMIT            -->
+<!-- ========================================================= -->
+<div class="modal-backdrop" id="techWorkModal">
+  <div class="modal">
+    <div class="card-header">
+      <h3>Field Technician Job Report Entry</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('techWorkModal')">X</button>
+    </div>
+    <input type="hidden" id="twCallId" />
+    <div id="twCustomerHeader" class="alert alert-info"></div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Company / Brand Name *</label>
+        <select id="twBrand" onchange="toggleCompanyOdField('twBrand','twOdWrap')">
+          <option value="LG">LG</option>
+          <option value="Godrej">Godrej</option>
+          <option value="Lloyd">Lloyd</option>
+          <option value="Samsung">Samsung (Local Brand)</option>
+          <option value="Whirlpool">Whirlpool (Local Brand)</option>
+          <option value="Voltas">Voltas (Local Brand)</option>
+          <option value="Other Local Brand">Other Local Brand</option>
+        </select>
+      </div>
+      <div class="form-group" id="twOdWrap">
+        <label>Company OD Number (LG / Godrej / Lloyd)</label>
+        <input type="text" id="twCompanyOd" placeholder="Company OD Number" />
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:10px;">
+      <div class="form-group">
+        <label>Product Name *</label>
+        <input type="text" id="twProduct" required />
+      </div>
+      <div class="form-group">
+        <label>Model Number *</label>
+        <input type="text" id="twModel" required placeholder="Enter Model No." />
+      </div>
+      <div class="form-group">
+        <label>Serial Number *</label>
+        <input type="text" id="twSerial" required placeholder="Enter Serial No." />
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:10px;">
+      <div class="form-group">
+        <label>Call Category (Warranty / OW / Local) *</label>
+        <select id="twWarranty" onchange="toggleOwPaymentBox()">
+          <option value="Warranty">Warranty (Authorized Brand IW)</option>
+          <option value="OW">OW (Out of Warranty)</option>
+          <option value="Local">Local Brand Service</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Work Status *</label>
+        <select id="twStatus">
+          <option value="Tech Completed">Work Done (Submit to Backend)</option>
+          <option value="Pending">Pending (Part Required / Customer Unavailable)</option>
+          <option value="Cancelled">Call Cancelled</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- OW Payment Collection Details -->
+    <div id="twOwBox" style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px;margin-top:10px;">
+      <strong style="font-size:12.5px;color:#92400e;">OW / Local Service Payment Collection Details</strong>
+      <div class="grid-3" style="margin-top:8px;">
+        <div class="form-group">
+          <label>Collected Amount (&#8377;)</label>
+          <input type="number" id="twAmountCollected" min="0" value="0" />
+        </div>
+        <div class="form-group">
+          <label>Payment Mode</label>
+          <select id="twPayMode">
+            <option value="Cash">Cash</option>
+            <option value="UPI / QR">UPI / QR (SRA Account)</option>
+            <option value="Pending / Due">Payment Due</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Receipt / UPI Ref No.</label>
+          <input type="text" id="twPayRef" placeholder="Txn ID / Receipt" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Spare Part Consumed -->
+    <div class="grid-2" style="margin-top:10px;">
+      <div class="form-group">
+        <label>Spare Part Used (If Any)</label>
+        <select id="twPartUsed"></select>
+      </div>
+      <div class="form-group">
+        <label>Part Quantity Used</label>
+        <input type="number" id="twPartQty" min="0" value="0" />
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top:10px;">
+      <label>Remarks of Work Done OR Pending Reason *</label>
+      <textarea id="twRemarks" rows="2" required placeholder="Write clear work done summary or pending reason..."></textarea>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button type="button" class="btn btn-outline" onclick="closeModal('techWorkModal')">Cancel</button>
+      <button type="button" class="btn btn-success" onclick="submitTechWorkReport()">Submit Report to Backend</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL 3: MASKED CALLER DIALOG (8539013399)                -->
+<!-- ========================================================= -->
+<div class="modal-backdrop" id="maskedCallModal">
+  <div class="modal" style="max-width:440px;text-align:center;">
+    <span class="badge b-assigned">SRA CLOUD TELEPHONY BRIDGE</span>
+    <h3 style="margin:10px 0 4px;color:var(--primary);">Connecting Call to Customer...</h3>
+    <p style="font-size:13px;color:var(--muted);">Customer Name: <strong id="mcCustName"></strong></p>
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px;margin:14px 0;">
+      <div style="font-size:12px;color:#166534;">Customer Phone Screen Caller ID:</div>
+      <div style="font-size:22px;font-weight:800;color:#15803d;letter-spacing:1px;">8539013399</div>
+      <div style="font-size:11.5px;color:#475569;margin-top:4px;">(Technician personal number is masked for privacy)</div>
+    </div>
+    <a id="mcDialAnchor" href="tel:8539013399" class="btn btn-success" style="width:100%;margin-bottom:8px;">Place Direct Call Now</a>
+    <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeModal('maskedCallModal')">Close</button>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// CENTRALIZED STATE & STORAGE ENGINE (SHARED BETWEEN CUSTOMER & BACKEND)
+// =========================================================================
+const DB_KEY = 'SRA_COMPANY_GODDA_ERP_V2';
+const AUTH_Brands = ['LG', 'Godrej', 'Lloyd'];
+
+function getDefaultState() {
+  return {
+    users: [
+      {
+        id: 'SOHAIBSRA',
+        password: 'admin123',
+        mustResetPassword: true,
+        role: 'Admin',
+        name: 'Sohaib Iqbal (Owner)',
+        mobile: '8709078027',
+        skill: 'Proprietor & Master Admin'
+      },
+      {
+        id: 'BACK01',
+        password: '1234',
+        mustResetPassword: false,
+        role: 'Backend',
+        name: 'SRA Service Desk (Backend)',
+        mobile: '8709078027',
+        skill: 'Call Assignment & Billing'
+      },
+      {
+        id: 'TECH01',
+        password: '1234',
+        mustResetPassword: false,
+        role: 'Technician',
+        name: 'Md. Imran (Field Tech)',
+        mobile: '8539013399',
+        skill: 'AC, Fridge & Washing Machine'
+      }
+    ],
+    calls: [
+      {
+        id: 'SRA-1001',
+        createdAt: new Date().toISOString().slice(0, 10),
+        customerName: 'Rajesh Verma',
+        mobile: '9835011223',
+        address: 'Rautara Chowk, Godda',
+        brand: 'LG',
+        companyOd: 'LG-OD-44921',
+        product: 'Split AC 1.5 Ton',
+        model: 'LS-Q18YNZA',
+        serial: '304INPW09812',
+        callType: 'Repair / Breakdown',
+        warranty: 'Warranty',
+        issue: 'Indoor unit cooling low',
+        status: 'Unassigned',
+        assignedTechId: '',
+        assignedTechName: '',
+        backendNote: '',
+        techRemarks: '',
+        amountCollected: 0,
+        payMode: '',
+        payRef: '',
+        partUsedId: '',
+        partUsedName: '',
+        partQty: 0,
+        customerFeedback: '',
+        closedBy: ''
+      }
+    ],
+    inventory: [
+      {
+        id: 'PART-1',
+        name: 'Inverter AC Outdoor PCB',
+        code: 'LG-PCB-101',
+        source: 'Company Supply (LG/Godrej/Lloyd)',
+        costPrice: 3200,
+        sellPrice: 4500,
+        stock: 6,
+        rentalQty: 0,
+        consumedIW: 1,
+        consumedOW: 0,
+        paymentStatus: 'Paid'
+      },
+      {
+        id: 'PART-2',
+        name: 'R32 Refrigerant Gas Can',
+        code: 'LOC-GAS-R32',
+        source: 'Local Market Purchase',
+        costPrice: 850,
+        sellPrice: 1800,
+        stock: 10,
+        rentalQty: 1,
+        consumedIW: 0,
+        consumedOW: 2,
+        paymentStatus: 'Due'
+      },
+      {
+        id: 'PART-3',
+        name: '35+5 MFD Dual Capacitor',
+        code: 'LOC-CAP-35',
+        source: 'Local Market Purchase',
+        costPrice: 140,
+        sellPrice: 450,
+        stock: 18,
+        rentalQty: 2,
+        consumedIW: 1,
+        consumedOW: 3,
+        paymentStatus: 'Paid'
+      }
+    ],
+    rentals: [
+      {
+        id: 'RENT-1',
+        techId: 'TECH01',
+        techName: 'Md. Imran (Field Tech)',
+        partId: 'PART-2',
+        partName: 'R32 Refrigerant Gas Can',
+        qty: 1,
+        date: new Date().toISOString().slice(0, 10),
+        note: 'Field van standby cylinder'
+      }
+    ],
+    partsLog: [],
+    callCounter: 1002
+  };
+}
+
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    if (!raw) {
+      const def = getDefaultState();
+      localStorage.setItem(DB_KEY, JSON.stringify(def));
+      return def;
+    }
+    return JSON.parse(raw);
+  } catch (e) {
+    const def = getDefaultState();
+    localStorage.setItem(DB_KEY, JSON.stringify(def));
+    return def;
+  }
+}
+
+function saveDB(db) {
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+}
+
+// Auto-sync across tabs when customer registers call in another tab
+window.addEventListener('storage', function(e) {
+  if (e.key === DB_KEY && currentUser) {
+    refreshAllViews();
+  }
+});
+
+let currentUser = null;
+let selectedLoginRole = 'Admin';
+let currentCallFilter = 'ALL';
+
+// =========================================================================
+// URL ROUTING & PORTAL SWITCHING (?portal=customer vs ?portal=staff)
+// =========================================================================
+function detectInitialRoute() {
+  const params = new URLSearchParams(window.location.search);
+  const portal = (params.get('portal') || '').toLowerCase();
+  const hash = (window.location.hash || '').toLowerCase();
+  if (portal === 'staff' || hash.includes('staff')) {
+    switchMainPortal('staff', false);
+  } else {
+    switchMainPortal('customer', false);
+  }
+}
+
+function switchMainPortal(mode, updateUrl = true) {
+  const custSec = document.getElementById('customerPortalSection');
+  const loginSec = document.getElementById('loginSection');
+  const techSec = document.getElementById('techPortalSection');
+  const officeSec = document.getElementById('officePortalSection');
+  const navCust = document.getElementById('navCustomerBtn');
+  const navStaff = document.getElementById('navStaffBtn');
+  const navLogout = document.getElementById('navLogoutBtn');
+
+  custSec.classList.add('hidden');
+  loginSec.classList.add('hidden');
+  techSec.classList.add('hidden');
+  officeSec.classList.add('hidden');
+  navCust.classList.remove('active');
+  navStaff.classList.remove('active');
+
+  if (mode === 'customer') {
+    custSec.classList.remove('hidden');
+    navCust.classList.add('active');
+    if (updateUrl) {
+      history.replaceState(null, '', '?portal=customer#customer');
+    }
+  } else {
+    navStaff.classList.add('active');
+    if (updateUrl) {
+      history.replaceState(null, '', '?portal=staff#staff');
+    }
+    if (!currentUser) {
+      loginSec.classList.remove('hidden');
+      document.getElementById('normalLoginView').classList.remove('hidden');
+      document.getElementById('forceResetView').classList.add('hidden');
+      navLogout.classList.add('hidden');
+    } else {
+      navLogout.classList.remove('hidden');
+      if (currentUser.role === 'Technician') {
+        techSec.classList.remove('hidden');
+        renderTechDashboard();
+      } else {
+        officeSec.classList.remove('hidden');
+        setupOfficeRoleAccess();
+        refreshAllViews();
+      }
+    }
+  }
+}
+
+// =========================================================================
+// CUSTOMER PORTAL FUNCTIONS
+// =========================================================================
+function submitCustomerCall(e) {
+  e.preventDefault();
+  const db = loadDB();
+  const callId = 'SRA-' + db.callCounter++;
+  const brand = document.getElementById('cBrand').value;
+  const newCall = {
+    id: callId,
+    createdAt: new Date().toISOString().slice(0, 10),
+    customerName: document.getElementById('cName').value.trim(),
+    mobile: document.getElementById('cMobile').value.trim(),
+    address: document.getElementById('cAddress').value.trim(),
+    brand: brand,
+    companyOd: '',
+    product: document.getElementById('cProduct').value,
+    model: '',
+    serial: '',
+    callType: document.getElementById('cCallType').value,
+    warranty: document.getElementById('cWarranty').value,
+    issue: document.getElementById('cIssue').value.trim(),
+    status: 'Unassigned',
+    assignedTechId: '',
+    assignedTechName: '',
+    backendNote: '',
+    techRemarks: '',
+    amountCollected: 0,
+    payMode: '',
+    payRef: '',
+    partUsedId: '',
+    partUsedName: '',
+    partQty: 0,
+    customerFeedback: '',
+    closedBy: '',
+    techPhotos: [],
+    backendPhotos: leadPhotos
+  };
+  db.calls.unshift(newCall);
+  saveDB(db);
+
+  document.getElementById('custRegAlert').innerHTML = `
+    <div class="alert alert-success">
+      Complaint Registered Successfully! Your Call ID is <strong>${callId}</strong>. Our Backend Desk will assign a technician shortly.
+    </div>`;
+  document.getElementById('customerCallForm').reset();
+  document.getElementById('trackQuery').value = callId;
+  trackCustomerCall();
+}
+
+function trackCustomerCall() {
+  const q = document.getElementById('trackQuery').value.trim().toLowerCase();
+  const box = document.getElementById('trackResultBox');
+  if (!q) {
+    box.innerHTML = '<div class="alert alert-warn">Please enter a Mobile Number or Call ID.</div>';
+    return;
+  }
+  const db = loadDB();
+  const matches = db.calls.filter(c => c.id.toLowerCase() === q || c.mobile === q);
+  if (matches.length === 0) {
+    box.innerHTML = '<div class="alert alert-warn">No complaint found with this Mobile Number or Call ID.</div>';
+    return;
+  }
+  box.innerHTML = matches.map(c => `
+    <div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;background:#f8fafc;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>${c.id} &mdash; ${c.brand} ${c.product}</strong>
+        <span class="badge ${getStatusBadgeClass(c.status)}">${c.status}</span>
+      </div>
+      <div style="font-size:12.5px;color:#334155;margin-top:6px;">
+        <div><strong>Customer:</strong> ${c.customerName} (${c.mobile})</div>
+        <div><strong>Issue:</strong> ${c.issue}</div>
+        <div><strong>Assigned Technician:</strong> ${c.assignedTechName || 'Assigning soon from Godda Desk'}</div>
+        ${c.techRemarks ? `<div><strong>Service Update:</strong> ${c.techRemarks}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+// =========================================================================
+// AUTHENTICATION & MANDATORY FIRST-LOGIN ADMIN PASSWORD RESET
+// =========================================================================
+function selectLoginRole(role) {
+  selectedLoginRole = role;
+  document.getElementById('roleOptAdmin').classList.toggle('selected', role === 'Admin');
+  document.getElementById('roleOptBackend').classList.toggle('selected', role === 'Backend');
+  document.getElementById('roleOptTech').classList.toggle('selected', role === 'Technician');
+  if (role === 'Admin') {
+    document.getElementById('loginUserId').value = 'SOHAIBSRA';
+  } else {
+    document.getElementById('loginUserId').value = '';
+  }
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const uid = document.getElementById('loginUserId').value.trim().toUpperCase();
+  const pass = document.getElementById('loginPassword').value;
+  const db = loadDB();
+  const user = db.users.find(u => u.id.toUpperCase() === uid && u.password === pass);
+
+  if (!user) {
+    document.getElementById('loginAlert').innerHTML = '<div class="alert alert-warn">Invalid User ID or Password. Please check credentials.</div>';
+    return;
+  }
+  if (user.role !== selectedLoginRole) {
+    document.getElementById('loginAlert').innerHTML = `<div class="alert alert-warn">This ID belongs to <strong>${user.role}</strong> role. Please select the correct phase tab above.</div>`;
+    return;
+  }
+
+  document.getElementById('loginAlert').innerHTML = '';
+  currentUser = user;
+
+  // Mandatory password reset for SOHAIBSRA on first login
+  if (user.id.toUpperCase() === 'SOHAIBSRA' && user.mustResetPassword) {
+    document.getElementById('normalLoginView').classList.add('hidden');
+    document.getElementById('forceResetView').classList.remove('hidden');
+    return;
+  }
+
+  switchMainPortal('staff', false);
+}
+
+function handleMandatoryPasswordReset(e) {
+  e.preventDefault();
+  const p1 = document.getElementById('newAdminPass1').value;
+  const p2 = document.getElementById('newAdminPass2').value;
+  if (p1 !== p2) {
+    document.getElementById('resetAlert').innerHTML = '<div class="alert alert-warn">Both passwords do not match.</div>';
+    return;
+  }
+  if (p1 === 'admin123') {
+    document.getElementById('resetAlert').innerHTML = '<div class="alert alert-warn">Please choose a new password different from default password.</div>';
+    return;
+  }
+  const db = loadDB();
+  const idx = db.users.findIndex(u => u.id.toUpperCase() === 'SOHAIBSRA');
+  if (idx !== -1) {
+    db.users[idx].password = p1;
+    db.users[idx].mustResetPassword = false;
+    saveDB(db);
+    currentUser = db.users[idx];
+  }
+  document.getElementById('forceResetView').classList.add('hidden');
+  document.getElementById('normalLoginView').classList.remove('hidden');
+  switchMainPortal('staff', false);
+}
+
+function logoutUser() {
+  currentUser = null;
+  document.getElementById('loginPassword').value = '';
+  switchMainPortal('staff', false);
+}
+
+// =========================================================================
+// PHASE 1: FIELD TECHNICIAN PORTAL LOGIC
+// =========================================================================
+function isAuthorizedBrand(brand) {
+  return AUTH_Brands.includes(brand);
+}
+
+function renderTechDashboard() {
+  const db = loadDB();
+  const myCalls = db.calls.filter(c => c.assignedTechId === currentUser.id);
+  const currentMonth = new Date().toISOString().slice(0, 7); // YYYY-MM
+  const monthCalls = myCalls.filter(c => (c.createdAt || '').startsWith(currentMonth));
+
+  document.getElementById('techWelcomeTitle').textContent = `${currentUser.name} (${currentUser.id})`;
+  document.getElementById('techCurrentMonthLabel').textContent = currentMonth;
+
+  const totalMonth = monthCalls.length;
+  const completedCount = monthCalls.filter(c => c.status === 'Tech Completed' || c.status === 'Closed').length;
+  const cancelledCount = monthCalls.filter(c => c.status === 'Cancelled').length;
+  const warrantyCount = monthCalls.filter(c => c.warranty === 'Warranty').length;
+  const owCount = monthCalls.filter(c => c.warranty === 'OW').length;
+  const localBrandCount = monthCalls.filter(c => !isAuthorizedBrand(c.brand)).length;
+
+  document.getElementById('techKpiGrid').innerHTML = `
+    <div class="kpi-card blue"><div class="kpi-label">Month Assigned Calls</div><div class="kpi-val">${totalMonth}</div><div class="kpi-sub">Total calls in ${currentMonth}</div></div>
+    <div class="kpi-card green"><div class="kpi-label">Completed / Submitted</div><div class="kpi-val">${completedCount}</div><div class="kpi-sub">Cancelled: ${cancelledCount}</div></div>
+    <div class="kpi-card amber"><div class="kpi-label">Warranty vs OW</div><div class="kpi-val">${warrantyCount} IW / ${owCount} OW</div><div class="kpi-sub">Authorized vs Out-of-Warranty</div></div>
+    <div class="kpi-card"><div class="kpi-label">Local Brand Calls</div><div class="kpi-val">${localBrandCount}</div><div class="kpi-sub">Non LG/Godrej/Lloyd</div></div>
+  `;
+
+  const filter = document.getElementById('techStatusFilter').value;
+  const filtered = filter === 'ALL' ? myCalls : myCalls.filter(c => c.status === filter);
+  const container = document.getElementById('techCallsContainer');
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="alert alert-info">No service calls found in this filter.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(c => {
+    const authTag = isAuthorizedBrand(c.brand)
+      ? `<span class="badge b-brand">${c.brand} (Company OD: ${c.companyOd || 'Pending'})</span>`
+      : `<span class="badge b-local">${c.brand} (Local Brand)</span>`;
+    return `
+      <div style="border:1px solid var(--border);border-radius:10px;padding:15px;margin-bottom:12px;background:#fff;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+          <div>
+            <strong style="font-size:15px;color:var(--primary);">${c.id} &mdash; ${c.customerName}</strong>
+            <div style="margin-top:4px;">${authTag} <span class="badge ${getStatusBadgeClass(c.status)}">${c.status}</span></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-success btn-sm" onclick="openMaskedCall('${c.customerName}', '${c.mobile}')">Call Customer (8539013399)</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openCallPhotosModal('${c.id}')">Photos (${((c.techPhotos||[]).length + (c.backendPhotos||[]).length)})</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openTechWorkModal('${c.id}')">Open &amp; Update Job</button>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:10px;font-size:12.5px;color:#334155;background:#f8fafc;padding:10px;border-radius:8px;">
+          <div><strong>Address:</strong> ${c.address}</div>
+          <div><strong>Product:</strong> ${c.product} ${c.model ? '('+c.model+')' : ''}</div>
+          <div><strong>Fault:</strong> ${c.issue}</div>
+          <div><strong>Warranty:</strong> ${c.warranty}</div>
+          <div><strong>Backend Note:</strong> ${c.backendNote || '-'}</div>
+          <div><strong>Last Remarks:</strong> ${c.techRemarks || '-'}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openMaskedCall(custName, realMobile) {
+  document.getElementById('mcCustName').textContent = custName + ' (' + realMobile + ')';
+  document.getElementById('mcDialAnchor').href = 'tel:8539013399';
+  document.getElementById('maskedCallModal').classList.add('open');
+}
+
+function openTechWorkModal(callId) {
+  const db = loadDB();
+  const c = db.calls.find(x => x.id === callId);
+  if (!c) return;
+
+  document.getElementById('twCallId').value = c.id;
+  document.getElementById('twCustomerHeader').innerHTML = `<strong>${c.id}</strong> | Customer: <strong>${c.customerName}</strong> | Address: ${c.address}`;
+  document.getElementById('twBrand').value = c.brand;
+  document.getElementById('twCompanyOd').value = c.companyOd || '';
+  document.getElementById('twProduct').value = c.product || '';
+  document.getElementById('twModel').value = c.model || '';
+  document.getElementById('twSerial').value = c.serial || '';
+  document.getElementById('twWarranty').value = c.warranty || 'Warranty';
+  document.getElementById('twStatus').value = (c.status === 'Assigned' || c.status === 'Unassigned') ? 'Tech Completed' : c.status;
+  document.getElementById('twAmountCollected').value = c.amountCollected || 0;
+  document.getElementById('twPayMode').value = c.payMode || 'Cash';
+  document.getElementById('twPayRef').value = c.payRef || '';
+  document.getElementById('twRemarks').value = c.techRemarks || '';
+
+  // Populate inventory parts dropdown
+  const partSel = document.getElementById('twPartUsed');
+  partSel.innerHTML = '<option value="">-- No Spare Part Used --</option>' +
+    db.inventory.map(p => `<option value="${p.id}">${p.name} (Stock: ${p.stock} | ₹${p.sellPrice})</option>`).join('');
+  partSel.value = c.partUsedId || '';
+  document.getElementById('twPartQty').value = c.partQty || 0;
+
+  toggleCompanyOdField('twBrand', 'twOdWrap');
+  toggleOwPaymentBox();
+  document.getElementById('techWorkModal').classList.add('open');
+}
+
+function toggleOwPaymentBox() {
+  const w = document.getElementById('twWarranty').value;
+  document.getElementById('twOwBox').style.display = (w === 'OW' || w === 'Local') ? 'block' : 'none';
+}
+
+async function submitTechWorkReport() {
+  const callId = document.getElementById('twCallId').value;
+  const newlyUploadedTechPhotos = await readFilesAsPhotos('twPhotos');
+  const db = loadDB();
+  const idx = db.calls.findIndex(x => x.id === callId);
+  if (idx === -1) return;
+
+  const brand = document.getElementById('twBrand').value;
+  const warranty = document.getElementById('twWarranty').value;
+  const partId = document.getElementById('twPartUsed').value;
+  const partQty = parseInt(document.getElementById('twPartQty').value || '0', 10);
+  const remarks = document.getElementById('twRemarks').value.trim();
+
+  if (!remarks) {
+    alert('Please enter work done remarks or pending reason.');
+    return;
+  }
+
+  let partName = '';
+  if (partId && partQty > 0) {
+    const pIdx = db.inventory.findIndex(p => p.id === partId);
+    if (pIdx !== -1) {
+      partName = db.inventory[pIdx].name;
+      if (db.calls[idx].partUsedId !== partId) {
+        db.inventory[pIdx].stock = Math.max(0, db.inventory[pIdx].stock - partQty);
+        if (warranty === 'Warranty') {
+          db.inventory[pIdx].consumedIW += partQty;
+        } else {
+          db.inventory[pIdx].consumedOW += partQty;
+        }
+        db.partsLog.unshift({
+          date: new Date().toISOString().slice(0, 10),
+          callId: callId,
+          customerName: db.calls[idx].customerName,
+          brand: brand,
+          partName: partName,
+          qty: partQty,
+          warranty: warranty,
+          techName: currentUser.name
+        });
+      }
+    }
+  }
+
+  db.calls[idx].brand = brand;
+  db.calls[idx].companyOd = isAuthorizedBrand(brand) ? document.getElementById('twCompanyOd').value.trim() : 'Local Brand';
+  db.calls[idx].product = document.getElementById('twProduct').value.trim();
+  db.calls[idx].model = document.getElementById('twModel').value.trim();
+  db.calls[idx].serial = document.getElementById('twSerial').value.trim();
+  db.calls[idx].warranty = warranty;
+  db.calls[idx].status = document.getElementById('twStatus').value;
+  db.calls[idx].amountCollected = parseFloat(document.getElementById('twAmountCollected').value || '0');
+  db.calls[idx].payMode = document.getElementById('twPayMode').value;
+  db.calls[idx].payRef = document.getElementById('twPayRef').value.trim();
+  db.calls[idx].partUsedId = partId;
+  db.calls[idx].partUsedName = partName;
+  db.calls[idx].partQty = partQty;
+  db.calls[idx].techRemarks = remarks;
+  const existingTechPhotos = Array.isArray(db.calls[idx].techPhotos) ? db.calls[idx].techPhotos : [];
+  db.calls[idx].techPhotos = existingTechPhotos.concat(newlyUploadedTechPhotos);
+
+  saveDB(db);
+  const twFileInp = document.getElementById('twPhotos');
+  if (twFileInp) twFileInp.value = '';
+  const twPrev = document.getElementById('twPhotoPreview');
+  if (twPrev) twPrev.innerHTML = '';
+  closeModal('techWorkModal');
+  renderTechDashboard();
+}
+
+// =========================================================================
+// PHASE 2 & 3: BACKEND & ADMIN PORTAL LOGIC
+// =========================================================================
+function setupOfficeRoleAccess() {
+  const isAdmin = currentUser.role === 'Admin';
+  document.getElementById('officeRoleBadge').textContent = isAdmin ? 'PHASE 3: ADMIN (OWNER)' : 'PHASE 2: BACK END TEAM';
+  document.getElementById('officeUserTitle').textContent = `${currentUser.name} (${currentUser.id})`;
+
+  document.getElementById('adminAnalyticsTabBtn').classList.toggle('hidden', !isAdmin);
+  document.getElementById('adminEmpTabBtn').classList.toggle('hidden', !isAdmin);
+}
+
+function switchOfficeTab(tabId, btnEl) {
+  document.querySelectorAll('.office-tab-pane').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('#officeTabsBar .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.remove('hidden');
+  if (btnEl) btnEl.classList.add('active');
+  refreshAllViews();
+}
+
+function refreshAllViews() {
+  const db = loadDB();
+  populateTechnicianDropdowns(db);
+  renderOfficeCalls(db);
+  renderTechReviewAndPartsLog(db);
+  renderInventorySection(db);
+  populateBillCallDropdown(db);
+  renderInvoicePreview();
+  if (currentUser && currentUser.role === 'Admin') {
+    renderAdminAnalytics(db);
+    renderEmployeesTable(db);
+  }
+}
+
+function populateTechnicianDropdowns(db) {
+  const techs = db.users.filter(u => u.role === 'Technician');
+  const opts = '<option value="">-- Select Field Technician --</option>' +
+    techs.map(t => `<option value="${t.id}">${t.name} (${t.id})</option>`).join('');
+  document.getElementById('mAssignTech').innerHTML = opts;
+  document.getElementById('assignTechSelect').innerHTML = opts;
+  document.getElementById('rentTechSelect').innerHTML = opts;
+}
+
+function toggleCompanyOdField(brandSelId, wrapId) {
+  const brand = document.getElementById(brandSelId).value;
+  document.getElementById(wrapId).style.opacity = isAuthorizedBrand(brand) ? '1' : '0.45';
+}
+
+async function createManualLead(e) {
+  e.preventDefault();
+  const db = loadDB();
+  const leadPhotos = await readFilesAsPhotos('mPhotos');
+  const callId = 'SRA-' + db.callCounter++;
+  const brand = document.getElementById('mBrand').value;
+  const techId = document.getElementById('mAssignTech').value;
+  const techObj = db.users.find(u => u.id === techId);
+
+  const callObj = {
+    id: callId,
+    createdAt: new Date().toISOString().slice(0, 10),
+    customerName: document.getElementById('mCustName').value.trim(),
+    mobile: document.getElementById('mCustMobile').value.trim(),
+    address: document.getElementById('mAddress').value.trim(),
+    brand: brand,
+    companyOd: isAuthorizedBrand(brand) ? document.getElementById('mCompanyOd').value.trim() : 'Local Brand',
+    product: document.getElementById('mProduct').value.trim(),
+    model: document.getElementById('mModel').value.trim(),
+    serial: '',
+    callType: 'Backend Generated Lead',
+    warranty: document.getElementById('mWarranty').value,
+    issue: document.getElementById('mIssue').value.trim(),
+    status: techObj ? 'Assigned' : 'Unassigned',
+    assignedTechId: techObj ? techObj.id : '',
+    assignedTechName: techObj ? techObj.name : '',
+    backendNote: '',
+    techRemarks: '',
+    amountCollected: 0,
+    payMode: '',
+    payRef: '',
+    partUsedId: '',
+    partUsedName: '',
+    partQty: 0,
+    customerFeedback: '',
+    closedBy: '',
+    techPhotos: [],
+    backendPhotos: leadPhotos
+  };
+
+  db.calls.unshift(callObj);
+  saveDB(db);
+  e.target.reset();
+  document.getElementById('manualLeadAlert').innerHTML = `<div class="alert alert-success">Lead / Call <strong>${callId}</strong> created successfully!</div>`;
+  refreshAllViews();
+}
+
+function filterCallsTable(status) {
+  currentCallFilter = status;
+  renderOfficeCalls(loadDB());
+}
+
+function renderOfficeCalls(db) {
+  const total = db.calls.length;
+  const unassigned = db.calls.filter(c => c.status === 'Unassigned').length;
+  const assigned = db.calls.filter(c => c.status === 'Assigned').length;
+  const pending = db.calls.filter(c => c.status === 'Pending').length;
+  const techDone = db.calls.filter(c => c.status === 'Tech Completed').length;
+  const closed = db.calls.filter(c => c.status === 'Closed').length;
+
+  document.getElementById('officeCallKpis').innerHTML = `
+    <div class="kpi-card red"><div class="kpi-label">Unassigned Portal</div><div class="kpi-val">${unassigned}</div><div class="kpi-sub">New Customer / Web Calls</div></div>
+    <div class="kpi-card blue"><div class="kpi-label">Assigned to Tech</div><div class="kpi-val">${assigned}</div><div class="kpi-sub">Pending Field Visit: ${pending}</div></div>
+    <div class="kpi-card amber"><div class="kpi-label">Work Done by Tech</div><div class="kpi-val">${techDone}</div><div class="kpi-sub">Awaiting Customer Feedback</div></div>
+    <div class="kpi-card green"><div class="kpi-label">Closed Calls</div><div class="kpi-val">${closed}</div><div class="kpi-sub">Total Calls: ${total}</div></div>
+  `;
+
+  const rows = currentCallFilter === 'ALL' ? db.calls : db.calls.filter(c => c.status === currentCallFilter);
+  const tbody = document.getElementById('officeCallsTbody');
+  if (rows.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px;">No service calls found in this category.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map(c => {
+    const brandBadge = isAuthorizedBrand(c.brand)
+      ? `<span class="badge b-brand">${c.brand}</span><div style="font-size:11px;margin-top:2px;">OD: ${c.companyOd || '-'}</div>`
+      : `<span class="badge b-local">${c.brand} (Local)</span>`;
+    return `
+      <tr>
+        <td><strong>${c.id}</strong><div style="font-size:11px;color:var(--muted);">${c.createdAt}</div></td>
+        <td><strong>${c.customerName}</strong><br/><span style="font-size:12px;">${c.mobile}</span><div style="font-size:11px;color:var(--muted);">${c.address}</div></td>
+        <td>${brandBadge}</td>
+        <td><strong>${c.product}</strong><div style="font-size:11px;color:var(--muted);">M: ${c.model || '-'} | S/N: ${c.serial || '-'}</div><div style="font-size:11px;color:#b91c1c;">${c.issue}</div></td>
+        <td><strong>${c.warranty}</strong><div style="font-size:11.5px;color:#15803d;">₹${c.amountCollected || 0} ${c.payMode ? '('+c.payMode+')' : ''}</div></td>
+        <td>${c.assignedTechName || '<span style="color:#dc2626;font-weight:600;">Not Assigned</span>'}</td>
+        <td><span class="badge ${getStatusBadgeClass(c.status)}">${c.status}</span></td>
+        <td style="display:flex;flex-direction:column;gap:5px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAssignModal('${c.id}')">${c.assignedTechId ? 'Re-Assign' : 'Assign Tech'}</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openCallPhotosModal('${c.id}')">Photos (${((c.techPhotos||[]).length + (c.backendPhotos||[]).length)})</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function openAssignModal(callId) {
+  const db = loadDB();
+  const c = db.calls.find(x => x.id === callId);
+  if (!c) return;
+  document.getElementById('assignCallId').value = c.id;
+  document.getElementById('assignCallSummary').innerHTML = `<strong>${c.id}</strong> &bull; ${c.customerName} (${c.mobile}) &bull; ${c.brand} ${c.product}`;
+  document.getElementById('assignTechSelect').value = c.assignedTechId || '';
+  document.getElementById('assignCompanyOd').value = c.companyOd || '';
+  document.getElementById('assignBackendNote').value = c.backendNote || '';
+  document.getElementById('assignOdGroup').style.display = isAuthorizedBrand(c.brand) ? 'flex' : 'none';
+  document.getElementById('assignModal').classList.add('open');
+}
+
+async function confirmAssignTechnician() {
+  const callId = document.getElementById('assignCallId').value;
+  const newlyUploadedBackendPhotos = await readFilesAsPhotos('assignPhotos');
+  const techId = document.getElementById('assignTechSelect').value;
+  if (!techId) {
+    alert('Please select a field technician.');
+    return;
+  }
+  const db = loadDB();
+  const idx = db.calls.findIndex(x => x.id === callId);
+  const tech = db.users.find(u => u.id === techId);
+  if (idx !== -1 && tech) {
+    db.calls[idx].assignedTechId = tech.id;
+    db.calls[idx].assignedTechName = tech.name;
+    db.calls[idx].status = 'Assigned';
+    if (isAuthorizedBrand(db.calls[idx].brand)) {
+      db.calls[idx].companyOd = document.getElementById('assignCompanyOd').value.trim();
+    }
+    db.calls[idx].backendNote = document.getElementById('assignBackendNote').value.trim();
+    const existingBackPhotos = Array.isArray(db.calls[idx].backendPhotos) ? db.calls[idx].backendPhotos : [];
+    db.calls[idx].backendPhotos = existingBackPhotos.concat(newlyUploadedBackendPhotos);
+    saveDB(db);
+    const aInp = document.getElementById('assignPhotos');
+    if (aInp) aInp.value = '';
+    const aPrev = document.getElementById('assignPhotoPreview');
+    if (aPrev) aPrev.innerHTML = '';
+  }
+  closeModal('assignModal');
+  refreshAllViews();
+}
+
+function renderTechReviewAndPartsLog(db) {
+  const reviewCalls = db.calls.filter(c => c.status === 'Tech Completed' || c.status === 'Closed' || c.status === 'Pending');
+  const tbody = document.getElementById('techReviewTbody');
+
+  if (reviewCalls.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:16px;">No field technician job reports submitted yet.</td></tr>';
+  } else {
+    tbody.innerHTML = reviewCalls.map(c => `
+      <tr>
+        <td><strong>${c.id}</strong><br/><span class="badge ${getStatusBadgeClass(c.status)}">${c.status}</span></td>
+        <td><strong>${c.customerName}</strong><br/>${c.mobile}</td>
+        <td>${c.assignedTechName || '-'}</td>
+        <td>${c.brand} ${c.product}<div style="font-size:11px;">S/N: ${c.serial || '-'} | OD: ${c.companyOd || '-'}</div></td>
+        <td>${c.partUsedName ? `${c.partUsedName} (Qty: ${c.partQty})` : 'None'}</td>
+        <td>
+          <div>${c.techRemarks || '-'}</div>
+          <strong style="color:#15803d;font-size:12px;">Collected: ₹${c.amountCollected || 0} (${c.payMode || '-'})</strong>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="openCallPhotosModal('${c.id}')">View Photos (${((c.techPhotos||[]).length + (c.backendPhotos||[]).length)})</button>
+          </div>
+        </td>
+        <td>
+          ${c.status === 'Closed'
+            ? `<div style="font-size:12px;color:#166534;"><strong>Closed by ${c.closedBy}</strong><br/>Feedback: ${c.customerFeedback}</div>`
+            : `<input type="text" id="fb_${c.id}" placeholder="Customer feedback remarks..." style="margin-bottom:6px;font-size:12px;" />
+               <button type="button" class="btn btn-success btn-sm" onclick="finalCloseCall('${c.id}')">Submit Feedback &amp; Close</button>`
+          }
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  const pBody = document.getElementById('partsUsedLogTbody');
+  if (db.partsLog.length === 0) {
+    pBody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);">No spare parts consumed yet.</td></tr>';
+  } else {
+    pBody.innerHTML = db.partsLog.map(p => `
+      <tr>
+        <td>${p.date}</td>
+        <td><strong>${p.callId}</strong></td>
+        <td>${p.customerName}</td>
+        <td>${p.brand}</td>
+        <td>${p.partName}</td>
+        <td>${p.qty}</td>
+        <td>${p.warranty}</td>
+        <td>${p.techName}</td>
+      </tr>
+    `).join('');
+  }
+}
+
+function finalCloseCall(callId) {
+  const fbInput = document.getElementById('fb_' + callId);
+  const feedback = fbInput ? fbInput.value.trim() : '';
+  if (!feedback) {
+    alert('Customer se baat karke feedback remarks likhein.');
+    return;
+  }
+  const db = loadDB();
+  const idx = db.calls.findIndex(c => c.id === callId);
+  if (idx !== -1) {
+    db.calls[idx].customerFeedback = feedback;
+    db.calls[idx].status = 'Closed';
+    db.calls[idx].closedBy = currentUser.name;
+    saveDB(db);
+    refreshAllViews();
+  }
+}
+
+// =========================================================================
+// INVENTORY & RENTAL PARTS LOGIC
+// =========================================================================
+function renderInventorySection(db) {
+  const totalStockUnits = db.inventory.reduce((s, p) => s + p.stock, 0);
+  const totalStockValue = db.inventory.reduce((s, p) => s + (p.stock * p.costPrice), 0);
+  const duePartsCount = db.inventory.filter(p => p.paymentStatus === 'Due').length;
+  const totalRentalUnits = db.rentals.reduce((s, r) => s + r.qty, 0);
+
+  document.getElementById('inventoryKpis').innerHTML = `
+    <div class="kpi-card blue"><div class="kpi-label">Available Stock Units</div><div class="kpi-val">${totalStockUnits}</div><div class="kpi-sub">Total SKUs: ${db.inventory.length}</div></div>
+    <div class="kpi-card green"><div class="kpi-label">Inventory Stock Value</div><div class="kpi-val">₹${totalStockValue.toLocaleString('en-IN')}</div><div class="kpi-sub">At purchase valuation</div></div>
+    <div class="kpi-card amber"><div class="kpi-label">Tech Rental Parts</div><div class="kpi-val">${totalRentalUnits}</div><div class="kpi-sub">Issued to field team</div></div>
+    <div class="kpi-card red"><div class="kpi-label">Supplier Payment Due</div><div class="kpi-val">${duePartsCount} Items</div><div class="kpi-sub">Pending supplier bills</div></div>
+  `;
+
+  document.getElementById('rentPartSelect').innerHTML = db.inventory.map(p =>
+    `<option value="${p.id}">${p.name} (Avail: ${p.stock})</option>`
+  ).join('');
+
+  document.getElementById('inventoryTbody').innerHTML = db.inventory.map(p => `
+    <tr>
+      <td><strong>${p.name}</strong><div style="font-size:11px;color:var(--muted);">${p.code}</div></td>
+      <td>${p.source}</td>
+      <td><strong>${p.stock}</strong></td>
+      <td>${p.rentalQty}</td>
+      <td>IW: ${p.consumedIW} | OW: ${p.consumedOW}</td>
+      <td>Cost: ₹${p.costPrice} / Sell: ₹${p.sellPrice}</td>
+      <td><span class="badge ${p.paymentStatus === 'Paid' ? 'b-closed' : 'b-unassigned'}">${p.paymentStatus}</span></td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="adjustPartStock('${p.id}', 1)">+1 Stock</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="togglePartPayment('${p.id}')">Toggle Paid/Due</button>
+      </td>
+    </tr>
+  `).join('');
+
+  const rBody = document.getElementById('rentalPartsTbody');
+  if (db.rentals.length === 0) {
+    rBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);">No active rental parts with technicians.</td></tr>';
+  } else {
+    rBody.innerHTML = db.rentals.map(r => `
+      <tr>
+        <td>${r.techName}</td>
+        <td>${r.partName}<div style="font-size:11px;color:var(--muted);">${r.note || ''}</div></td>
+        <td>${r.qty}</td>
+        <td>${r.date}</td>
+        <td><button type="button" class="btn btn-success btn-sm" onclick="returnRentalPart('${r.id}')">Return to Stock</button></td>
+      </tr>
+    `).join('');
+  }
+}
+
+function addInventoryPart(e) {
+  e.preventDefault();
+  const db = loadDB();
+  db.inventory.unshift({
+    id: 'PART-' + Date.now(),
+    name: document.getElementById('invPartName').value.trim(),
+    code: document.getElementById('invPartCode').value.trim() || 'SKU-' + Math.floor(100 + Math.random()*900),
+    source: document.getElementById('invSource').value,
+    costPrice: parseFloat(document.getElementById('invCost').value || '0'),
+    sellPrice: parseFloat(document.getElementById('invSell').value || '0'),
+    stock: parseInt(document.getElementById('invQty').value || '0', 10),
+    rentalQty: 0,
+    consumedIW: 0,
+    consumedOW: 0,
+    paymentStatus: document.getElementById('invPayStatus').value
+  });
+  saveDB(db);
+  e.target.reset();
+  refreshAllViews();
+}
+
+function adjustPartStock(partId, delta) {
+  const db = loadDB();
+  const p = db.inventory.find(x => x.id === partId);
+  if (p) {
+    p.stock = Math.max(0, p.stock + delta);
+    saveDB(db);
+    refreshAllViews();
+  }
+}
+
+function togglePartPayment(partId) {
+  const db = loadDB();
+  const p = db.inventory.find(x => x.id === partId);
+  if (p) {
+    p.paymentStatus = p.paymentStatus === 'Paid' ? 'Due' : 'Paid';
+    saveDB(db);
+    refreshAllViews();
+  }
+}
+
+function issueRentalPart(e) {
+  e.preventDefault();
+  const techId = document.getElementById('rentTechSelect').value;
+  const partId = document.getElementById('rentPartSelect').value;
+  const qty = parseInt(document.getElementById('rentQty').value || '1', 10);
+  if (!techId || !partId) return;
+
+  const db = loadDB();
+  const tech = db.users.find(u => u.id === techId);
+  const part = db.inventory.find(p => p.id === partId);
+  if (!part || part.stock < qty) {
+    alert('Insufficient stock available for rental.');
+    return;
+  }
+  part.stock -= qty;
+  part.rentalQty += qty;
+  db.rentals.unshift({
+    id: 'RENT-' + Date.now(),
+    techId: tech.id,
+    techName: tech.name,
+    partId: part.id,
+    partName: part.name,
+    qty: qty,
+    date: new Date().toISOString().slice(0, 10),
+    note: document.getElementById('rentNote').value.trim()
+  });
+  saveDB(db);
+  e.target.reset();
+  refreshAllViews();
+}
+
+function returnRentalPart(rentalId) {
+  const db = loadDB();
+  const rIdx = db.rentals.findIndex(r => r.id === rentalId);
+  if (rIdx === -1) return;
+  const r = db.rentals[rIdx];
+  const part = db.inventory.find(p => p.id === r.partId);
+  if (part) {
+    part.stock += r.qty;
+    part.rentalQty = Math.max(0, part.rentalQty - r.qty);
+  }
+  db.rentals.splice(rIdx, 1);
+  saveDB(db);
+  refreshAllViews();
+}
+
+// =========================================================================
+// GST BILL & QUOTATION GENERATOR
+// =========================================================================
+function populateBillCallDropdown(db) {
+  const sel = document.getElementById('billCallSelect');
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">-- Select Call ID --</option>' +
+    db.calls.map(c => `<option value="${c.id}">${c.id} - ${c.customerName} (${c.brand})</option>`).join('');
+  sel.value = prev;
+}
+
+function autoFillBillFromCall() {
+  const callId = document.getElementById('billCallSelect').value;
+  if (!callId) return;
+  const db = loadDB();
+  const c = db.calls.find(x => x.id === callId);
+  if (!c) return;
+  document.getElementById('billCustName').value = c.customerName;
+  document.getElementById('billCustMobile').value = c.mobile;
+  document.getElementById('billCustAddr').value = c.address;
+  document.getElementById('billDesc').value = `${c.brand} ${c.product} (${c.model || 'N/A'}) - ${c.techRemarks || c.issue}`;
+  if (c.amountCollected > 0) {
+    document.getElementById('billServiceCharge').value = c.amountCollected;
+  }
+  renderInvoicePreview();
+}
+
+function renderInvoicePreview() {
+  const docType = document.getElementById('billDocType').value;
+  const custName = document.getElementById('billCustName').value || 'Customer Name';
+  const custMobile = document.getElementById('billCustMobile').value || 'N/A';
+  const custAddr = document.getElementById('billCustAddr').value || 'Godda, Jharkhand';
+  const custGst = document.getElementById('billCustGst').value || 'Unregistered / B2C';
+  const srv = parseFloat(document.getElementById('billServiceCharge').value || '0');
+  const prt = parseFloat(document.getElementById('billPartsCharge').value || '0');
+  const gstRate = parseFloat(document.getElementById('billGstRate').value || '0');
+  const desc = document.getElementById('billDesc').value || 'Electronics Appliance Repair & Maintenance Service';
+
+  const subtotal = srv + prt;
+  const gstAmt = (subtotal * gstRate) / 100;
+  const cgst = gstAmt / 2;
+  const sgst = gstAmt / 2;
+  const grandTotal = subtotal + gstAmt;
+  const invNo = 'SRA/' + new Date().getFullYear() + '/' + Math.floor(1000 + (subtotal % 8999));
+
+  document.getElementById('invoicePreviewBody').innerHTML = `
+    <div style="border-bottom:2px solid #0f294a;padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <h2 style="color:#0f294a;font-size:20px;">SRA COMPANY</h2>
+        <div style="font-size:12px;color:#334155;">Deals in Electronics All Brand After Sales Service</div>
+        <div style="font-size:12px;color:#334155;">Office: Godda, Jharkhand &bull; Prop: Sohaib Iqbal</div>
+        <div style="font-size:12px;color:#334155;">Contact: 8709078027</div>
+      </div>
+      <div style="text-align:right;">
+        <span style="background:#0f294a;color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700;">${docType}</span>
+        <div style="font-size:12px;margin-top:6px;"><strong>No:</strong> ${invNo}</div>
+        <div style="font-size:12px;"><strong>Date:</strong> ${new Date().toISOString().slice(0,10)}</div>
+      </div>
+    </div>
+
+    <div style="background:#f8fafc;padding:10px;border-radius:6px;margin-bottom:12px;font-size:12.5px;">
+      <div><strong>Billed To:</strong> ${custName} (${custMobile})</div>
+      <div><strong>Address:</strong> ${custAddr}</div>
+      <div><strong>Customer GSTIN:</strong> ${custGst}</div>
+    </div>
+
+    <table style="margin-bottom:12px;">
+      <thead>
+        <tr>
+          <th>Description of Service / Parts</th>
+          <th style="text-align:right;">Amount (&#8377;)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>${desc} (Service / Visit Charges)</td><td style="text-align:right;">${srv.toFixed(2)}</td></tr>
+        <tr><td>Spare Parts &amp; Consumables</td><td style="text-align:right;">${prt.toFixed(2)}</td></tr>
+        <tr><td><strong>Taxable Subtotal</strong></td><td style="text-align:right;"><strong>${subtotal.toFixed(2)}</strong></td></tr>
+        <tr><td>CGST (${gstRate/2}%)</td><td style="text-align:right;">${cgst.toFixed(2)}</td></tr>
+        <tr><td>SGST (${gstRate/2}%)</td><td style="text-align:right;">${sgst.toFixed(2)}</td></tr>
+        <tr style="background:#eff6ff;font-size:14px;"><td><strong>GRAND TOTAL</strong></td><td style="text-align:right;"><strong>₹${grandTotal.toFixed(2)}</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;font-size:11.5px;color:#475569;">
+      <div>
+        <div>* Goods &amp; parts once fitted carry manufacturer terms.</div>
+        <div>* Subject to Godda Jurisdiction.</div>
+      </div>
+      <div style="text-align:right;">
+        <strong>For SRA COMPANY</strong><br/><br/>
+        Authorized Signatory (Sohaib Iqbal)
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// ADMIN OWNER ANALYTICS & EMPLOYEE ID CREATION
+// =========================================================================
+function renderAdminAnalytics(db) {
+  const totalOwRevenue = db.calls.reduce((s, c) => s + (c.amountCollected || 0), 0);
+  const partsExpense = db.inventory.reduce((s, p) => s + ((p.consumedIW + p.consumedOW) * p.costPrice), 0);
+  const netProfit = totalOwRevenue - partsExpense;
+  const invValuation = db.inventory.reduce((s, p) => s + (p.stock * p.costPrice), 0);
+
+  document.getElementById('adminPnlKpis').innerHTML = `
+    <div class="kpi-card green"><div class="kpi-label">OW &amp; Service Collection</div><div class="kpi-val">₹${totalOwRevenue.toLocaleString('en-IN')}</div><div class="kpi-sub">Total collected from calls</div></div>
+    <div class="kpi-card red"><div class="kpi-label">Consumed Parts Cost</div><div class="kpi-val">₹${partsExpense.toLocaleString('en-IN')}</div><div class="kpi-sub">IW + OW spare consumption</div></div>
+    <div class="kpi-card ${netProfit >= 0 ? 'green' : 'red'}"><div class="kpi-label">Net Operating Margin</div><div class="kpi-val">₹${netProfit.toLocaleString('en-IN')}</div><div class="kpi-sub">Collection minus parts cost</div></div>
+    <div class="kpi-card blue"><div class="kpi-label">Current Stock Asset</div><div class="kpi-val">₹${invValuation.toLocaleString('en-IN')}</div><div class="kpi-sub">In-hand Godda inventory</div></div>
+  `;
+
+  const groups = ['LG', 'Godrej', 'Lloyd', 'Local Brand'];
+  document.getElementById('brandAnalyticsTbody').innerHTML = groups.map(g => {
+    const subset = g === 'Local Brand'
+      ? db.calls.filter(c => !isAuthorizedBrand(c.brand))
+      : db.calls.filter(c => c.brand === g);
+    const iw = subset.filter(c => c.warranty === 'Warranty').length;
+    const ow = subset.filter(c => c.warranty !== 'Warranty').length;
+    const rev = subset.reduce((s, c) => s + (c.amountCollected || 0), 0);
+    return `
+      <tr>
+        <td><strong>${g}</strong></td>
+        <td>${subset.length}</td>
+        <td>${iw}</td>
+        <td>${ow}</td>
+        <td>₹${rev.toLocaleString('en-IN')}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const techs = db.users.filter(u => u.role === 'Technician');
+  document.getElementById('techPerfAnalyticsTbody').innerHTML = techs.map(t => {
+    const tCalls = db.calls.filter(c => c.assignedTechId === t.id);
+    const done = tCalls.filter(c => c.status === 'Tech Completed' || c.status === 'Closed').length;
+    const pend = tCalls.filter(c => c.status === 'Assigned' || c.status === 'Pending').length;
+    const rev = tCalls.reduce((s, c) => s + (c.amountCollected || 0), 0);
+    return `
+      <tr>
+        <td><strong>${t.name}</strong> (${t.id})</td>
+        <td>${tCalls.length}</td>
+        <td>${done}</td>
+        <td>${pend}</td>
+        <td>₹${rev.toLocaleString('en-IN')}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function createEmployeeAccount(e) {
+  e.preventDefault();
+  const db = loadDB();
+  const uid = document.getElementById('empUserId').value.trim().toUpperCase();
+  if (db.users.some(u => u.id.toUpperCase() === uid)) {
+    document.getElementById('empCreateAlert').innerHTML = '<div class="alert alert-warn">User ID already exists. Choose a unique ID.</div>';
+    return;
+  }
+  db.users.push({
+    id: uid,
+    password: document.getElementById('empPassword').value.trim(),
+    mustResetPassword: false,
+    role: document.getElementById('empRole').value,
+    name: document.getElementById('empName').value.trim(),
+    mobile: document.getElementById('empMobile').value.trim(),
+    skill: document.getElementById('empSkill').value.trim() || 'Service Staff'
+  });
+  saveDB(db);
+  e.target.reset();
+  document.getElementById('empCreateAlert').innerHTML = `<div class="alert alert-success">Employee ID <strong>${uid}</strong> created successfully!</div>`;
+  refreshAllViews();
+}
+
+function renderEmployeesTable(db) {
+  document.getElementById('employeesTbody').innerHTML = db.users.map(u => `
+    <tr>
+      <td><strong>${u.name}</strong><div style="font-size:11px;color:var(--muted);">${u.skill}</div></td>
+      <td><span class="badge ${u.role === 'Admin' ? 'b-brand' : (u.role === 'Backend' ? 'b-assigned' : 'b-pending')}">${u.role}</span></td>
+      <td><strong>${u.id}</strong></td>
+      <td><code>${u.password}</code></td>
+      <td>${u.mobile}</td>
+      <td>
+        ${u.id === 'SOHAIBSRA'
+          ? '<span style="font-size:11px;color:var(--muted);">Master Owner</span>'
+          : `<button type="button" class="btn btn-accent btn-sm" onclick="deleteEmployee('${u.id}')">Remove</button>`}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function deleteEmployee(uid) {
+  const db = loadDB();
+  db.users = db.users.filter(u => u.id !== uid);
+  saveDB(db);
+  refreshAllViews();
+}
+
+// =========================================================================
+// EXCEL (.CSV) EXPORT & UTILITIES
+// =========================================================================
+function exportAllCallsToExcel() {
+  const db = loadDB();
+  const headers = ['Call ID','Date','Customer Name','Mobile','Address','Brand','Company OD','Product','Model','Serial','Warranty','Status','Technician','Amount Collected','Payment Mode','Part Used','Tech Remarks','Customer Feedback'];
+  const csvRows = [headers.join(',')];
+  db.calls.forEach(c => {
+    const row = [
+      c.id, c.createdAt, c.customerName, c.mobile, c.address, c.brand,
+      c.companyOd, c.product, c.model, c.serial, c.warranty, c.status,
+      c.assignedTechName, c.amountCollected, c.payMode, c.partUsedName,
+      c.techRemarks, c.customerFeedback
+    ].map(v => '"' + String(v || '').replace(/"/g, '""') + '"');
+    csvRows.push(row.join(','));
+  });
+  const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'SRA_Company_Godda_Service_Report_' + new Date().toISOString().slice(0,10) + '.csv';
+  link.click();
+}
+
+function getStatusBadgeClass(status) {
+  if (status === 'Unassigned') return 'b-unassigned';
+  if (status === 'Assigned') return 'b-assigned';
+  if (status === 'Pending') return 'b-pending';
+  if (status === 'Tech Completed') return 'b-techdone';
+  if (status === 'Closed') return 'b-closed';
+  return 'b-cancelled';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+
+// =========================================================================
+// PWA APP INSTALLATION (ANDROID / IPHONE / WINDOWS / MAC DESKTOP)
+// =========================================================================
+let deferredInstallPrompt = null;
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('installAppBtn');
+  if (btn) btn.style.display = 'inline-flex';
+});
+
+async function triggerPwaInstall() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') {
+      deferredInstallPrompt = null;
+    }
+    return;
+  }
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  if (isIOS) {
+    alert('iPhone / iPad par App install karne ke liye Safari mein niche Share icon par tap karein aur "Add to Home Screen" chunein.');
+  } else {
+    alert('App Install karne ke liye:\n\n1. Mobile (Android Chrome): Upar right side 3-dots menu dabakar "Install app" ya "Add to Home screen" par click karein.\n2. Desktop (Chrome / Edge): Address bar ke right side mein "Install SRA Service" icon par click karein.');
+  }
+}
+
+
+// =========================================================================
+// PHOTO UPLOAD, COMPRESSION & VIEWER ENGINE (TECH + BACKEND + ADMIN)
+// =========================================================================
+function compressImageToDataUrl(file, maxWidth = 900, quality = 0.72) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve({
+          name: file.name || 'photo.jpg',
+          uploadedAt: new Date().toLocaleString('en-IN'),
+          dataUrl: canvas.toDataURL('image/jpeg', quality)
+        });
+      };
+      img.onerror = function() {
+        resolve({
+          name: file.name || 'photo.jpg',
+          uploadedAt: new Date().toLocaleString('en-IN'),
+          dataUrl: ev.target.result
+        });
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function readFilesAsPhotos(inputId) {
+  const input = document.getElementById(inputId);
+  if (!input || !input.files || input.files.length === 0) return [];
+  const files = Array.from(input.files);
+  const results = [];
+  for (const f of files) {
+    const item = await compressImageToDataUrl(f);
+    results.push(item);
+  }
+  return results;
+}
+
+async function previewSelectedFiles(inputId, previewId) {
+  const box = document.getElementById(previewId);
+  if (!box) return;
+  const photos = await readFilesAsPhotos(inputId);
+  if (photos.length === 0) {
+    box.innerHTML = '';
+    return;
+  }
+  box.innerHTML = photos.map(p => `
+    <div style="border:1px solid #cbd5e1;border-radius:6px;padding:4px;background:#f8fafc;text-align:center;">
+      <img src="${p.dataUrl}" style="width:68px;height:68px;object-fit:cover;border-radius:4px;display:block;" />
+      <span style="font-size:10px;color:#475569;display:block;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.name}</span>
+    </div>
+  `).join('');
+}
+
+function openCallPhotosModal(callId) {
+  const db = loadDB();
+  const c = db.calls.find(x => x.id === callId);
+  if (!c) return;
+  const techPhotos = Array.isArray(c.techPhotos) ? c.techPhotos : [];
+  const backendPhotos = Array.isArray(c.backendPhotos) ? c.backendPhotos : [];
+
+  document.getElementById('pvTitle').textContent = `Photos — ${c.id} (${c.customerName})`;
+  let htmlOut = '';
+
+  htmlOut += `<h4 style="font-size:14px;color:var(--primary);margin-bottom:8px;">Field Technician Photos (${techPhotos.length})</h4>`;
+  if (techPhotos.length === 0) {
+    htmlOut += `<div class="alert alert-info">No technician photos uploaded yet for this call.</div>`;
+  } else {
+    htmlOut += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:16px;">` +
+      techPhotos.map(p => `
+        <div style="border:1px solid var(--border);border-radius:8px;padding:8px;background:#f8fafc;">
+          <a href="${p.dataUrl}" target="_blank"><img src="${p.dataUrl}" style="width:100%;height:125px;object-fit:cover;border-radius:6px;" /></a>
+          <div style="font-size:11px;font-weight:600;margin-top:6px;word-break:break-all;">${p.name}</div>
+          <div style="font-size:10.5px;color:var(--muted);">${p.uploadedAt || ''}</div>
+          <a href="${p.dataUrl}" download="${c.id}_tech_${p.name}" class="btn btn-outline btn-sm" style="width:100%;margin-top:6px;">Download</a>
+        </div>
+      `).join('') + `</div>`;
+  }
+
+  htmlOut += `<h4 style="font-size:14px;color:var(--primary);margin:12px 0 8px;">Backend / Lead Photos (${backendPhotos.length})</h4>`;
+  if (backendPhotos.length === 0) {
+    htmlOut += `<div class="alert alert-info">No backend/lead photos uploaded for this call.</div>`;
+  } else {
+    htmlOut += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;">` +
+      backendPhotos.map(p => `
+        <div style="border:1px solid var(--border);border-radius:8px;padding:8px;background:#f8fafc;">
+          <a href="${p.dataUrl}" target="_blank"><img src="${p.dataUrl}" style="width:100%;height:125px;object-fit:cover;border-radius:6px;" /></a>
+          <div style="font-size:11px;font-weight:600;margin-top:6px;word-break:break-all;">${p.name}</div>
+          <div style="font-size:10.5px;color:var(--muted);">${p.uploadedAt || ''}</div>
+          <a href="${p.dataUrl}" download="${c.id}_backend_${p.name}" class="btn btn-outline btn-sm" style="width:100%;margin-top:6px;">Download</a>
+        </div>
+      `).join('') + `</div>`;
+  }
+
+  document.getElementById('pvBody').innerHTML = htmlOut;
+  document.getElementById('photoViewerModal').classList.add('open');
+}
+
+// Initialize App on Load
+detectInitialRoute();
+</script>
+<!-- ========================================================= -->
+<!-- MODAL 4: PHOTO VIEWER MODAL (TECHNICIAN & BACKEND PHOTOS) -->
+<!-- ========================================================= -->
+<div class="modal-backdrop" id="photoViewerModal">
+  <div class="modal" style="max-width:720px;">
+    <div class="card-header">
+      <h3 id="pvTitle">Uploaded Service Photos</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('photoViewerModal')">X</button>
+    </div>
+    <div id="pvBody"></div>
+  </div>
+</div>
+
+</body>
+</html>
